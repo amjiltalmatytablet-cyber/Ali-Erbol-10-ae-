@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="kk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOOST | Red Elite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { colors: { brand: '#e11d48' } } }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(15px); }
+        .dark .glass { background: rgba(15, 23, 42, 0.9); }
+        
+        /* Керемет анимациялар */
+        .btn-animate { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .btn-animate:hover { transform: translateY(-3px); box-shadow: 0 10px 20px -5px rgba(225, 29, 72, 0.4); }
+        .card-animate { transition: all 0.5s ease; }
+        .card-animate:hover { transform: scale(1.02); }
+        
+        .logo-svg { width: 50px; height: 50px; fill: currentColor; }
+    </style>
+</head>
+<body class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100">
+
+    <nav class="fixed top-0 w-full z-50 glass border-b border-zinc-100 dark:border-zinc-800">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <h1 onclick="goHome()" class="text-3xl font-extrabold italic tracking-tighter cursor-pointer text-brand select-none">boost.</h1>
+            
+            <div class="hidden lg:flex space-x-8 font-bold text-[11px] uppercase tracking-widest">
+                <button onclick="filterType('Sale')" class="hover:text-brand transition text-red-600">Jeńіldіkter</button>
+                <button onclick="filterType('New')" class="hover:text-brand transition">Jańa</button>
+                <button onclick="filterType('Sport')" class="hover:text-brand transition">Sporttyq</button>
+                <button onclick="filterType('Classic')" class="hover:text-brand transition">Klassıka</button>
+            </div>
+
+            <div class="flex items-center space-x-6">
+                <button onclick="openAuth()" class="btn-animate font-bold text-xs uppercase border-2 border-zinc-100 dark:border-zinc-800 px-6 py-2 rounded-xl hover:border-brand">Kіrú</button>
+                <div class="relative cursor-pointer" onclick="toggleCart()">
+                    <i class="fas fa-shopping-bag text-2xl"></i>
+                    <span id="cartCount" class="absolute -top-2 -right-2 bg-brand text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-40 pb-20 px-6 bg-zinc-50 dark:bg-zinc-900/30">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+            <div>
+                <h2 class="text-8xl font-black leading-none uppercase italic mb-6">STYLDE<br><span class="text-brand">QOZGAL</span></h2>
+                <p class="text-zinc-500 mb-8 max-w-sm font-medium">Original brendter men sapaly dızaın.</p>
+                <button onclick="document.getElementById('brands').scrollIntoView()" class="btn-animate bg-brand text-white px-10 py-5 rounded-2xl font-black uppercase italic shadow-xl shadow-brand/20 text-sm">Satyp alý</button>
+            </div>
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1000" class="w-full drop-shadow-2xl transform -rotate-6">
+        </div>
+    </header>
+
+    <section id="brands" class="py-20 px-6 max-w-7xl mx-auto">
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+            <div onclick="filterBrand('Nike')" class="btn-animate flex flex-col items-center p-8 bg-zinc-50 dark:bg-zinc-900 rounded-[35px] cursor-pointer">
+                <svg class="logo-svg mb-4" viewBox="0 0 24 24"><path d="M21 8.75c0 0-4.5 5.5-12 5.5s-6-1.5-6-1.5 1.5 3 6.5 3 11.5-7 11.5-7z"/></svg>
+                <span class="font-black text-[10px] uppercase italic tracking-widest">Nike</span>
+            </div>
+            <div onclick="filterBrand('Adidas')" class="btn-animate flex flex-col items-center p-8 bg-zinc-50 dark:bg-zinc-900 rounded-[35px] cursor-pointer">
+                <svg class="logo-svg mb-4" viewBox="0 0 24 24"><path d="M2 18h3L3 14H0l2 4zm5 0h3l-3-6H5l2 6zm5 0h3l-3-8h-3l3 8zm5 0h3l-3-10h-3l3 10z"/></svg>
+                <span class="font-black text-[10px] uppercase italic tracking-widest">Adidas</span>
+            </div>
+            <div onclick="filterBrand('Puma')" class="btn-animate flex flex-col items-center p-8 bg-zinc-50 dark:bg-zinc-900 rounded-[35px] cursor-pointer">
+                <i class="fas fa-cat text-4xl mb-4"></i>
+                <span class="font-black text-[10px] uppercase italic tracking-widest">Puma</span>
+            </div>
+            <div onclick="filterBrand('NB')" class="btn-animate flex flex-col items-center p-8 bg-zinc-50 dark:bg-zinc-900 rounded-[35px] cursor-pointer">
+                <span class="text-4xl font-black italic mb-4 tracking-tighter">NB.</span>
+                <span class="font-black text-[10px] uppercase italic tracking-widest">New Balance</span>
+            </div>
+            <div onclick="filterBrand('all')" class="btn-animate flex flex-col items-center p-8 bg-brand text-white rounded-[35px] cursor-pointer">
+                <i class="fas fa-th-large text-4xl mb-4"></i>
+                <span class="font-black text-[10px] uppercase italic tracking-widest">Barlyǵy</span>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-6 pb-20">
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            </div>
+        
+        <div class="mt-20 flex justify-center">
+            <button id="loadMoreBtn" onclick="loadMore()" class="btn-animate px-12 py-5 border-2 border-zinc-200 dark:border-zinc-800 rounded-2xl font-black uppercase text-xs tracking-[0.3em] hover:bg-zinc-900 hover:text-white dark:hover:bg-white dark:hover:text-zinc-950 transition">
+                Taǵy júkteý
+            </button>
+        </div>
+    </main>
+
+    <footer class="bg-zinc-950 text-white py-20 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12">
+            <div>
+                <h3 class="text-2xl font-black italic text-brand mb-6">boost.</h3>
+                <p class="text-zinc-500 text-sm">Premium krossovkıler dúnıesі.</p>
+            </div>
+            <div class="space-y-4">
+                <h4 class="font-bold text-xs uppercase tracking-widest">Baılanys</h4>
+                <p class="text-zinc-400 text-xs">Almaty, Qazaqstan</p>
+            </div>
+            <div class="space-y-4">
+                <h4 class="font-bold text-xs uppercase tracking-widest">Social</h4>
+                <div class="flex space-x-4">
+                    <i class="fab fa-instagram hover:text-brand cursor-pointer"></i>
+                    <i class="fab fa-tiktok hover:text-brand cursor-pointer"></i>
+                </div>
+            </div>
+            <div class="text-right">
+                <button onclick="window.scrollTo({top:0, behavior:'smooth'})" class="text-xs font-bold uppercase tracking-tighter opacity-50 hover:opacity-100 italic">Joǵaryǵa &uarr;</button>
+            </div>
+        </div>
+    </footer>
+
+    <div id="authModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-md" onclick="closeAuth()"></div>
+        <div class="relative bg-white dark:bg-zinc-900 w-full max-w-sm rounded-[40px] p-10">
+            <h2 class="text-4xl font-black italic text-brand mb-8 uppercase text-center italic">Kіrú</h2>
+            <input type="email" placeholder="Email" class="w-full p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800 mb-4 outline-none border-none font-bold">
+            <input type="password" placeholder="Password" class="w-full p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800 mb-8 outline-none border-none font-bold">
+            <button onclick="closeAuth()" class="w-full py-4 bg-brand text-white rounded-2xl font-black uppercase shadow-lg shadow-brand/20">Login</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
